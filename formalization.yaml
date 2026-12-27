@@ -1,0 +1,185 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The number of smooth words over two odd letters"
+  description: >-
+    A finite word over {a, b} is smooth if one can pass to its word of run lengths, with a rule for the
+    two end runs, again and again. Let p(n) be the number of smooth words of length n. Cassaigne and
+    Henry, following Sing, state for every alphabet of two letters the conjecture that p(n) has the exact
+    order n^rho with rho = log(a+b)/log((a+b)/2). This project proves that the conjecture fails whenever
+    a and b are both odd. In that case p(n) has the exact order n^(1+d), where d is the unique positive
+    zero of a limit function and 1+d > rho. There is also an explicit lower bound; for {1, 3}, where
+    rho = 2, it is p(n) >= n^2.0025/130 for every n >= 1. The proofs use the estimate of p(n) by the
+    lengths of the words in a binary tree, due to Cassaigne and Henry, which is proved here as well, for
+    all integers 1 <= a < b. The result says nothing about the order of p(n) for other alphabets, in
+    particular for {1, 2}, the alphabet of the Kolakoski sequence. Discovery, paper and Lean files were
+    made with AI tools, directed by the author. No person has checked the proof line by line.
+  authors:
+    - "Johnny Paglino"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Johnny Paglino"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["68R15", "05A16"]
+
+sources:
+  - title: "The number of smooth words over two odd letters"
+    authors:
+      - "Johnny Paglino"
+    type: "paper"
+    location: "https://github.com/paglijoh-code/kolakoski-results/tree/main/results/relatives/odd-alphabet-complexity"
+    relationship: "formalizes"
+    note: >-
+      Theorems 1 and 2, all parts. The paper is dated December 2026 and is not published. It is a
+      rewritten part of the public note at the given location, where the two theorems have the numbers 3
+      and 1. The author's ORCID is 0009-0004-6768-9612. The author of the paper is also the author of this
+      formalization.
+    author_endorsement: "participated"
+  - title: "The complexity of smooth words over binary alphabets"
+    authors:
+      - "Julien Cassaigne"
+      - "Raphaël Henry"
+    id: "arXiv:2603.10733v7"
+    type: "paper"
+    relationship: "formalizes"
+    note: >-
+      European J. Combin. 141 (2027), 104493. Source of the definitions of derivatives and smooth words
+      (Definitions 1.11 and 1.13), of the tree, of the estimate (Proposition 3.13) and of Conjecture 1.19.
+      Only Proposition 3.13 is formalized. Its proof here was written for Lean and is not a line-by-line
+      formalization of the published proof. Conjecture 1.19 is refuted here for odd a and b.
+    author_endorsement: "not-contacted"
+  - title: "More Kolakoski sequences"
+    authors:
+      - "Bernd Sing"
+    id: "arXiv:1009.4061"
+    type: "paper"
+    relationship: "background"
+    note: "Integers 11B (2011), Paper A14. An earlier source of the conjecture (Section 7)."
+  - title: "Persistent length fluctuations refute the three-halves smooth-word bound"
+    authors:
+      - "Z. He"
+    id: "doi:10.5281/zenodo.25034266"
+    type: "other"
+    relationship: "background"
+    note: >-
+      Public record of 10 December 2026, since removed; only its abstract was available. It reports that
+      p(n)/n^(3/2) is unbounded for the alphabet {3, 5}, which is the failure of the conjecture for that
+      alphabet. It was not used here.
+
+status:
+  scope: >-
+    Formalized with full proofs: Theorems 1 and 2 of the paper, with every lemma that they need, and the
+    estimate of Cassaigne and Henry, which the paper quotes. Not formalized: the table of numerical
+    values, and the quoted fact that the smooth words are exactly the factors of the infinite smooth
+    sequences. Neither is used. Open and not claimed: a closed formula for d, the convergence of
+    p(n)/n^(1+d), and the conjecture for alphabets with letters of different parity.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude (Anthropic)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        AI agents wrote the Lean files from the written proof and checked them with Lean 4.36.0 and
+        Mathlib v4.36.0. The part needed here was then moved to Lean's module system, and the statement
+        file and the documentation were added.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "subscription-based"
+        hardware: "one local computer for the Lean checks"
+      prompting_notes: >-
+        The agents were asked to formalize the published statements with their constants, without sorry,
+        native_decide or added axioms.
+  spend_usd: "subscription-based"
+  notes: >-
+    The result was discovered with AI research tools, directed by the author. The text of the paper was
+    written mainly by AI tools. The Lean files and this metadata were written by AI tools. The author
+    chose the goals and is responsible for the publication.
+
+fidelity:
+  divergences: >-
+    Words are lists of natural numbers. A word is called smooth if all its iterated derivatives are
+    derivable, as in the paper; the derivative is defined for every list, and only derivable words are
+    used. The limit function is given by Lean's limit operator, and a separate theorem states that the
+    limit exists for s >= 0. The number d is not a definition: the theorems about it hold for every
+    d > 0 with phi(d) = 0, and a separate theorem states that there is exactly one. The order of growth
+    in Theorem 1(b) is stated with two constants for all n >= 1. The sum over the tree is Lean's sum
+    over a set with finitely many nonzero terms, and the finiteness is part of the theorem. No other
+    divergences are known.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude (Anthropic), a separate session"
+  notes: >-
+    A separate AI session compared the definitions and statements of Challenge.lean, and this metadata,
+    with the paper, and found no difference beyond those listed under fidelity. It did not compile the
+    project and did not read the Lean proofs line by line.
+    No person has checked the proof line by line, and there has been no peer review. AI systems refereed
+    the written proof.
+
+alignment:
+  namespace: "OddSmoothWords"
+  statements:
+    - source: "Section 2, number of words in a generation"
+      lean: "OddSmoothWords.card_level"
+      module: "Solution"
+      status: "proved"
+    - source: "Proposition 3 (Cassaigne and Henry, Proposition 3.13)"
+      lean: "OddSmoothWords.complexity_bounds"
+      module: "Solution"
+      status: "proved"
+      note: "Quoted in the paper. Proved here for all integers 1 <= a < b, together with the finiteness of the sum."
+    - source: "Theorem 1(a), existence of the limit"
+      lean: "OddSmoothWords.tendsto_phi"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 1(a), properties of the limit function"
+      lean: "OddSmoothWords.phi_properties"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 1(a), the zero d"
+      lean: "OddSmoothWords.existsUnique_zero"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 1(b)"
+      lean: "OddSmoothWords.exact_order"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 1(c), the exponent"
+      lean: "OddSmoothWords.rho_lt"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 1(c), failure of the conjecture"
+      lean: "OddSmoothWords.not_isTheta"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 2, t > Delta"
+      lean: "OddSmoothWords.lowerExponent_gt"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 2, the lower bound"
+      lean: "OddSmoothWords.lower_bound"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 2, growth of the quotient"
+      lean: "OddSmoothWords.tendsto_ratio"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 2, the exponent of the conjecture for {1, 3}"
+      lean: "OddSmoothWords.rho_one_three"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 2, the lower bound for {1, 3}"
+      lean: "OddSmoothWords.lower_bound_one_three"
+      module: "Solution"
+      status: "proved"
+
+acknowledgements: >-
+  The project uses Lean 4 and Mathlib. The layout and the check scripts come from the Palomar template.

@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "OddSmoothWords.card_level",
+    "OddSmoothWords.complexity_bounds",
+    "OddSmoothWords.tendsto_phi",
+    "OddSmoothWords.phi_properties",
+    "OddSmoothWords.existsUnique_zero",
+    "OddSmoothWords.exact_order",
+    "OddSmoothWords.rho_lt",
+    "OddSmoothWords.not_isTheta",
+    "OddSmoothWords.lowerExponent_gt",
+    "OddSmoothWords.lower_bound",
+    "OddSmoothWords.tendsto_ratio",
+    "OddSmoothWords.rho_one_three",
+    "OddSmoothWords.lower_bound_one_three"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}
