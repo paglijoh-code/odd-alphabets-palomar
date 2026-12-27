@@ -10,7 +10,7 @@ jobs:
     uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
     with:
       repository: paglijoh-code/odd-alphabets-palomar
-      commit: 9140773515d0bd6b32ace3bf806050306d4288ad
+      commit: e3993af3283793aa6b00b17c85f21a8c6ef3d1c9
       pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
       request_id: preflight001
       mode: full
