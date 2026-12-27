@@ -29,13 +29,14 @@ sources:
   - title: "The number of smooth words over two odd letters"
     authors:
       - "Johnny Paglino"
+    id: "hexagon:2612.09379"
     type: "paper"
-    location: "https://github.com/paglijoh-code/kolakoski-results/tree/main/results/relatives/odd-alphabet-complexity"
+    location: "https://hexagonmath.org/abs/2612.09379"
     relationship: "formalizes"
     note: >-
-      Theorems 1 and 2, all parts. The paper is dated December 2026 and is not published. It is a
-      rewritten part of the public note at the given location, where the two theorems have the numbers 3
-      and 1. The author's ORCID is 0009-0004-6768-9612. The author of the paper is also the author of this
+      Theorems 1 and 2, all parts. The paper is a rewritten part of the public note
+      https://github.com/paglijoh-code/kolakoski-results/tree/main/results/relatives/odd-alphabet-complexity,
+      where the two theorems have the numbers 3 and 1. The author's ORCID is 0009-0004-6768-9612. The author of the paper is also the author of this
       formalization.
     author_endorsement: "participated"
   - title: "The complexity of smooth words over binary alphabets"

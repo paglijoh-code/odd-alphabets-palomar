@@ -43,8 +43,8 @@ paper quotes it. Here it is proved too, so no result is assumed.
 
 ## The source
 
-Johnny Paglino, *The number of smooth words over two odd letters*, December 2026, unpublished. The paper
-is a rewritten part of a public note:
+Johnny Paglino, *The number of smooth words over two odd letters*, December 2026,
+[hexagon:2612.09379](https://hexagonmath.org/abs/2612.09379). The paper is a rewritten part of a public note:
 <https://github.com/paglijoh-code/kolakoski-results>, folder
 `results/relatives/odd-alphabet-complexity`. In the note, Theorem 1 is the Theorem 2 of the paper, and
 Theorem 3 is its Theorem 1; there the number `d` is introduced in a different way. The Lean statement
